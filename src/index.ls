@@ -1,6 +1,6 @@
 module.exports =
   pkg:
-    name: 'curve-bar', version: '0.0.1'
+    name: 'curve-bar', version: '0.0.6'
     # lite: 不帶 d3 的 base. 補間改用 chart.anim, 可以逐格錄影 ( 見 @plotdb/chart utils/anim )
     extend: {name: "@makechart/base", version: "^0.2.2", path: "lite/index.html"}
     dependencies: []
@@ -17,6 +17,22 @@ mod = ({context}) ->
     binding:
       name: {key: \name}
       value: {key: \val}
+  # 樣式預設集: 網站先把設定重設成預設值, 再深度合併 config. 所以只寫跟預設不同的部分
+  styles:
+    * id: \default, name: {en: "Default", "zh-TW": "預設"}, config: {}
+    # 細環, 環與環之間留比較大的空隙
+    * id: \thin, name: {en: "Thin rings", "zh-TW": "細環"}
+      config: curve: {padding: 0.45, hole: 0.4}
+    # 粗環緊靠, 中間的洞小
+    * id: \dense, name: {en: "Dense", "zh-TW": "緊密"}
+      config: curve: {padding: 0.03, hole: 0.2}
+    # 最大的在最內圈
+    * id: \inward, name: {en: "Largest inside", "zh-TW": "大的在內"}
+      config: sort: \asc
+    # 同一色系由深到淺 ( 最淺的也要看得出來 )
+    * id: \mono, name: {en: "Monochrome", "zh-TW": "單色"}
+      config:
+        palette: {colors: <[#08306b #0b4a8f #1763ad #2b7bc4 #4592d0 #62a8dc #84bde6 #a6d0ee]>}
   config: chart.utils.config.from({
     preset: \default
     legend: \legend
