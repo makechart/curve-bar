@@ -1,5 +1,11 @@
 # Change Logs
 
+## v0.0.6
+
+ - add style presets ( `mod.styles` ): default, thin ( 細環 ), dense ( 緊密 ), inward ( 大的在內 ), mono ( 單色 )
+ - sync `pkg.version` in the module with `package.json`
+
+
 ## v0.0.5
 
  - specify the `@makechart/base` version in `extend` ( `^0.2.2` ), instead of always loading the latest base ( main )
